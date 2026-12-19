@@ -42,6 +42,9 @@ def format_authors(author_list: List[Dict[str, Any]]) -> str:
         return ""
     names = []
     for author in author_list:
+        # Entrez can return a ListElement (not a dict) for some author records; skip those.
+        if not hasattr(author, "get"):
+            continue
         last = author.get("LastName")
         initials = author.get("Initials")
         if last and initials:
